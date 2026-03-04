@@ -1,0 +1,24 @@
+.sidebar {
+    position: relative;
+    background: aqua;
+    float: right;
+    position: sticky;
+    width: 20%;
+    max-width: 300px;
+}
+.blog_side  {
+    background: tomato;
+    width: 150px;
+    float: left;
+    overflow:visible;
+}
+.post_div {
+    background-color: greenyellow;
+}
+.comment_div {
+    background-color: blue;
+}
+
+body {
+    background-color: aliceblue;
+}

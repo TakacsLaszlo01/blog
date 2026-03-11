@@ -27,6 +27,14 @@ $sql_comments = "SELECT post_id, comment_id, c.content, c.user, c.date FROM comm
                 <p>Új Komment</p>
             </div>
         </div>
+
+        <?php
+        $result = $conn->query($sql_posts);
+        while($row = $result->fetch()) {?>
+        <div class="post_div">
+            <p><?=$row["content"]?></p>
+        </div>
+        <?php } ?>
     </div>
     <div class="sidebar">
         <p>Oldalsáv</p>

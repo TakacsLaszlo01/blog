@@ -8,7 +8,7 @@
 }
 .blog_side  {
     background: tomato;
-    width: 150px;
+    width: 350px;
     float: left;
     overflow: visible;
 }
@@ -18,7 +18,8 @@
     border-radius: 17%;
 }
 .comment_div {
-    background-color: blue;
+    background-color: navy;
+    color: white;
     margin: -1px;
 }
 

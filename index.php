@@ -3,7 +3,8 @@
 <?php include_once('connection.php');
 $sql_posts = "SELECT id, title, content, user, date FROM posts";
 $sql_comments = "SELECT post_id, comment_id, c.content, c.user, c.date FROM comments AS c
-    INNER JOIN posts AS p ON (p.id = post_id) WHERE p.id = ?";
+    INNER JOIN posts AS p ON (p.id = post_id) WHERE post_id = ?";
+$stmt = $conn->prepare($sql_comments);
 ?>
 
 <head>
@@ -30,9 +31,23 @@ $sql_comments = "SELECT post_id, comment_id, c.content, c.user, c.date FROM comm
 
         <?php
         $result = $conn->query($sql_posts);
-        while($row = $result->fetch()) {?>
+        while($row = $result->fetch()) {
+            $id = $row["id"];
+            $user = $row["user"];
+            $date = $row["date"];
+            $title = $row["title"];
+            $content = $row["content"]; ?>
         <div class="post_div">
             <p><?=$row["content"]?></p>
+            <?php
+            $params = [$id];
+            $stmt->execute($params);
+            $data = $stmt->fetchAll();
+            foreach ($data as $comment_row) { ?>
+                <div class="comment_div">
+                    <p><?=$comment_row["content"]?></p>
+                </div>
+            <?php } ?>
         </div>
         <?php } ?>
     </div>

@@ -10,13 +10,16 @@
     background: tomato;
     width: 150px;
     float: left;
-    overflow:visible;
+    overflow: visible;
 }
 .post_div {
     background-color: greenyellow;
+    padding: 2px;
+    border-radius: 17%;
 }
 .comment_div {
     background-color: blue;
+    margin: -1px;
 }
 
 body {
